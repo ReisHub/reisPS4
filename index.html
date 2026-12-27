@@ -9,43 +9,66 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>webkit 14.05</title>
+<title>REISHENPS4</title>
 <style>
-
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#eee}
-body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
-#hdr{padding:14px 18px;border-bottom:1px solid #292929;background:#000;display:flex;align-items:center;gap:12px;flex:0 0 auto}
-#hdr b{font-size:14px;font-weight:400;letter-spacing:2px;color:#fff}
-#hdr span{font-size:11px;letter-spacing:1px;color:#888}
-#hdr .st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#aaa}
-#hdr .st.ok{color:#fff}
-#hdr .st.bad{color:#f66}
-#hdr .st.run{color:#ddd}
-#log{flex:1 1 auto;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;color:#ddd}
-#log .ok{color:#fff}
-#log .bad{color:#ff7777}
-#log .warn{color:#bbb}
-#log .dim{color:#666}
-#bar{height:1px;background:#222;flex:0 0 1px}
-#bar i{display:block;height:100%;width:0;background:#ddd;transition:width .3s}
-#bar.bad i{background:#f66}
-#bar.ok i{background:#fff}
-#foot{padding:10px 18px;border-top:1px solid #292929;background:#000;flex:0 0 auto;color:#777;font-size:11px;letter-spacing:1px}
+html,body{margin:0;width:100%;height:100%;background:#071226;color:#e8f3ff}
+body{font:13px/1.6 Consolas,"Courier New",monospace;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,#183f7a 0%,transparent 45%),linear-gradient(145deg,#071226,#0b1c38 75%,#061020)}
+#hdr{margin:18px 20px 0;padding:22px 26px;border:1px solid #315887;border-radius:18px 18px 0 0;background:linear-gradient(110deg,#173866,#0c2042);display:flex;align-items:center;gap:16px;flex:0 0 auto;box-shadow:0 12px 35px #0004}
+#hdr b{font-family:Arial,sans-serif;font-size:23px;font-weight:800;letter-spacing:3px;color:#eaf7ff}
+#hdr b:before{content:"REIS GAMES  /  ";color:#60c3ff}
+#hdr span{font-size:12px;letter-spacing:1px;color:#a7d6ff;border:1px solid #396698;border-radius:20px;padding:6px 10px}
+#hdr .st{margin-left:auto;font:700 12px Arial,sans-serif;letter-spacing:1px;color:#bdd9f5;border:1px solid #50709b;padding:9px 15px;border-radius:22px;background:#132e50}
+#hdr .st.ok{color:#65e7b5;border-color:#247f68}
+#hdr .st.bad{color:#ff929d;border-color:#ad465b}
+#hdr .st.run{color:#75caff;border-color:#378cc7}
+#bar{height:5px;background:#152f50;flex:0 0 5px;margin:0 20px}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#197df0,#75ddff);transition:width .3s}
+#bar.bad i{background:#fa7183}#bar.ok i{background:#4ae3b0}
+#log{flex:1 1 auto;overflow-y:auto;margin:0 20px;padding:25px 26px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.85;color:#bcd5f4;background:#071426d9;border:1px solid #28476e;border-top:0;border-bottom:0}
+#log>div{padding:3px 0;border-bottom:1px solid #ffffff08}
+#log .ok{color:#78e9bd}#log .bad{color:#ff8f9c}#log .warn{color:#ffd38c}#log .dim{color:#7795b9}
+#foot{margin:0 20px 18px;padding:15px 26px;border:1px solid #28476e;border-radius:0 0 18px 18px;background:#102849;flex:0 0 auto;color:#9ac7ed;font-size:11px;letter-spacing:1px}
+#foot:after{content:"  •  Painel personalizado";color:#60b9ed}
 #b,#btn-hen,#payload-select,#btn-log{display:none!important}
 #msg,#out{display:none!important}
+@media(max-width:600px){#hdr{margin:8px 8px 0;padding:15px;gap:8px;flex-wrap:wrap}#hdr b{font-size:17px}#hdr span{font-size:10px}#bar{margin:0 8px}#log{margin:0 8px;padding:16px;font-size:11px}#foot{margin:0 8px 8px;padding:12px}}
 
+/* REIS PS4 visual dashboard */
+body{font-family:Arial,Helvetica,sans-serif}
+#hdr{margin:24px auto 0;width:calc(100% - 40px);max-width:1050px;border-radius:22px 22px 0 0;padding:26px 30px}
+#hdr b{font-size:clamp(20px,3vw,30px)}
+#bar{margin:0 auto;width:calc(100% - 40px);max-width:1050px;height:8px;flex-basis:8px}
+#log{width:calc(100% - 40px);max-width:1050px;margin:0 auto;font:12px/1.7 Consolas,monospace;opacity:.88}
+#foot{width:calc(100% - 40px);max-width:1050px;margin:0 auto 24px}
+#visual-panel{max-width:1050px;width:calc(100% - 40px);margin:0 auto;padding:28px 30px;background:linear-gradient(135deg,#153966,#0a1d39);border-left:1px solid #315887;border-right:1px solid #315887}
+#visual-panel .eyebrow{color:#78ceff;font:700 11px Arial;letter-spacing:3px}
+#visual-panel h1{margin:8px 0 10px;font:800 clamp(28px,4vw,46px) Arial;color:#fff}
+#visual-panel h1 em{font-style:normal;color:#6cc8ff}
+#visual-panel p{font:14px/1.5 Arial;color:#bbd3f0;margin:0 0 20px}
+#visual-panel .summary{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+#visual-panel .badge{border-radius:25px;padding:10px 15px;background:#123452;border:1px solid #46749f;color:#bde8ff;font:700 12px Arial}
+#visual-panel .track{height:14px;border-radius:30px;background:#07172c;border:1px solid #396087;overflow:hidden;margin:20px 0 8px}
+#visual-panel .track>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#197df0,#70e0ff);transition:width .3s}
+#visual-panel .progress-label{display:flex;justify-content:space-between;color:#c4def7;font:13px Arial}
+#visual-panel .hint{margin-top:18px;font:12px Arial;color:#91b5d9}
+#log{display:none}
+body.show-log #log{display:block;min-height:150px}
+#toggle-log{cursor:pointer;border:1px solid #4c79a8;background:#153d68;color:#eaf7ff;border-radius:10px;padding:11px 16px;font:700 13px Arial}
+#toggle-log:focus-visible{outline:3px solid #8bdcff}
+@media(max-width:600px){#hdr,#bar,#log,#visual-panel,#foot{width:calc(100% - 16px)}#visual-panel{padding:22px 16px}#hdr{margin-top:8px;padding:16px}#foot{margin-bottom:8px}}
 </style>
 </head>
 <body>
 <div id="hdr">
-  <b>OUTPUT</b>
+  <b>GOLD.HEN</b>
   <span id="hdr-fw">PS4 14.05</span>
   <div id="hdr-st" class="st">READY</div>
 </div>
 <div id="bar"><i id="fill"></i></div>
+<section id="visual-panel" aria-label="Acompanhamento de execução"><div class="eyebrow">REIS GAMES • PAINEL DE ACOMPANHAMENTO</div><h1>Preparando <em>seu sistema</em></h1><p>Acompanhe o andamento pela barra abaixo. O resultado depende da execução real e pode apresentar erros.</p><div class="summary"><span class="badge" id="visual-state" role="status" aria-live="polite">Pronto para iniciar</span><button id="toggle-log" type="button" aria-expanded="false">Visualizar detalhes técnicos</button></div><div class="track" aria-hidden="true"><i id="visual-fill"></i></div><div class="progress-label"><span id="visual-message">Aguardando informações</span><strong id="visual-percent">0%</strong></div><div class="hint">A barra acompanha as etapas informadas pelo programa. Não é uma previsão de tempo nem garantia de sucesso.</div></section>
 <div id="log"></div>
-<div id="foot">© mansoor0x</div>
+<div id="foot">© ReisHub</div>
 <!-- Hidden compatibility controls: retained for the original script. -->
 <button id="b" type="button" aria-hidden="true" tabindex="-1">ROOT</button>
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
@@ -1830,9 +1853,9 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
 
   var m = /PlayStation/.test(navigator.userAgent || "");
   setSt("READY", "");
-  addLine("MANSOOR0X  //  PS4 14.05  //  GoldHEN", "dim");
+  addLine("REIS PS4  //  PS4 14.05  //  GoldHEN", "dim");
   addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
-  addLine("MANSOOR0X  automatic start enabled", "dim");
+  addLine("REIS PS4  automatic start enabled", "dim");
 
   if (btn) {
     btn.addEventListener("click", function () {
@@ -1849,5 +1872,19 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
   });
 })();
 </script>
-</body>
+<script>
+(function(){
+ var toggle=document.getElementById('toggle-log'),badge=document.getElementById('visual-state'),message=document.getElementById('visual-message'),percent=document.getElementById('visual-percent'),visualFill=document.getElementById('visual-fill'),orig=window.plog;
+ toggle.addEventListener('click',function(){var open=document.body.classList.toggle('show-log');toggle.textContent=open?'Visualizar detalhes técnicos':'Visualizar detalhes técnicos';toggle.setAttribute('aria-expanded',String(open));});
+ function update(tag,detail){
+  var text=String(tag||'')+' '+String(detail||'');var originalFill=document.getElementById('fill');var raw=parseFloat(originalFill&&originalFill.style.width||'0');var val=Number.isFinite(raw)?Math.min(100,Math.max(0,raw)):0;
+  if(/RETRY|NOWIN/i.test(text))val=0;
+  visualFill.style.width=val+'%';percent.textContent=Math.round(val)+'%';
+  if(/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(text)){badge.textContent='Atenção: falha detectada';badge.style.color='#ff9eac';message.textContent='Veja os detalhes técnicos para entender o erro.';/* Os detalhes permanecem ocultos ate o clique do usuario. */}
+  else if(tag==='X1408S-DONE'){badge.textContent='Etapa concluída';badge.style.color='#83efbd';message.textContent='O programa informou conclusão.';visualFill.style.width='100%';percent.textContent='100%';}
+  else{badge.textContent='Em execução';message.textContent='Etapa: '+String(tag||'processando').slice(0,45);}
+ }
+ window.plog=function(tag,detail){if(orig)orig.apply(this,arguments);update(tag,detail)};
+})();
+</script></body>
 </html>
