@@ -33,9 +33,3 @@ Interface visual demonstrativa inspirada na identidade do projeto [ReisHub/reisP
 ## Limitações
 
 Este painel é **apenas uma demonstração visual**. Não executa exploits, não interage com a memória do console e não carrega payloads. A barra de progresso não representa execução real no PS4. A compatibilidade com o navegador do PS4 14.05 não foi testada.
-
-## Créditos
-
-- Design demonstrativo: REIS GAMES.
-- Projeto usado como referência: [ReisHub/reisPS4](https://github.com/ReisHub/reisPS4/).
-- O repositório de referência atribui o código original de exploração a mansoor0x e o payload GoldHEN a SiSTRo. Esses componentes não estão incluídos nesta demonstração.
