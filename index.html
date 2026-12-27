@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
@@ -9,14 +9,14 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REIS GAMES | Painel de acompanhamento</title>
+<title>REISHENPS4</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#071226;color:#e8f3ff}
 body{font:13px/1.6 Consolas,"Courier New",monospace;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,#183f7a 0%,transparent 45%),linear-gradient(145deg,#071226,#0b1c38 75%,#061020)}
 #hdr{margin:18px 20px 0;padding:22px 26px;border:1px solid #315887;border-radius:18px 18px 0 0;background:linear-gradient(110deg,#173866,#0c2042);display:flex;align-items:center;gap:16px;flex:0 0 auto;box-shadow:0 12px 35px #0004}
 #hdr b{font-family:Arial,sans-serif;font-size:23px;font-weight:800;letter-spacing:3px;color:#eaf7ff}
-#hdr b:before{content:"REIS GAMES  /  ";color:#60c3ff}
+#hdr b:before{content:"REIS PS4  /  ";color:#60c3ff}
 #hdr span{font-size:12px;letter-spacing:1px;color:#a7d6ff;border:1px solid #396698;border-radius:20px;padding:6px 10px}
 #hdr .st{margin-left:auto;font:700 12px Arial,sans-serif;letter-spacing:1px;color:#bdd9f5;border:1px solid #50709b;padding:9px 15px;border-radius:22px;background:#132e50}
 #hdr .st.ok{color:#65e7b5;border-color:#247f68}
@@ -57,41 +57,17 @@ body.show-log #log{display:block;min-height:150px}
 #toggle-log{cursor:pointer;border:1px solid #4c79a8;background:#153d68;color:#eaf7ff;border-radius:10px;padding:11px 16px;font:700 13px Arial}
 #toggle-log:focus-visible{outline:3px solid #8bdcff}
 @media(max-width:600px){#hdr,#bar,#log,#visual-panel,#foot{width:calc(100% - 16px)}#visual-panel{padding:22px 16px}#hdr{margin-top:8px;padding:16px}#foot{margin-bottom:8px}}
-
-  /* REIS GAMES: camada visual e acessibilidade, sem alterar a logica de execucao */
-  :root{color-scheme:dark;--focus:#9ee8ff;--surface:#10294b;--border:#517ca7}
-  body{min-height:100vh;min-height:100dvh;overflow-y:auto;overflow-x:hidden;line-height:1.55}
-  #hdr{box-shadow:0 16px 42px rgba(0,0,0,.32);gap:14px}
-  #hdr b{letter-spacing:.07em;line-height:1.2}
-  #hdr .st{white-space:nowrap}
-  #visual-panel{position:relative;background:linear-gradient(135deg,#174477,#102b52 58%,#0c2445);padding:clamp(20px,4vw,42px);border-color:var(--border)}
-  #visual-panel h1{line-height:1.13;letter-spacing:-.025em;max-width:22ch}
-  #visual-panel p{max-width:65ch;color:#d4e7fa}
-  #visual-panel .badge{color:#e0f3ff;border-color:#6496c4}
-  #visual-panel .track{height:16px;border-color:#638bb5}
-  #visual-panel .progress-label{gap:14px;flex-wrap:wrap}
-  #visual-panel .hint{color:#c2d9ef}
-  #toggle-log{min-height:44px;min-width:44px;background:#1d5184;border-color:#80b6e3;color:#fff;transition:background .15s ease}
-  #toggle-log:hover{background:#28669e}
-  #toggle-log:focus-visible,#log:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-  #log{max-height:45vh;overflow:auto;overscroll-behavior:contain;color:#d4e6fa}
-  #log>div{overflow-wrap:anywhere}
-  #foot{color:#c3dbf1}
-  @media(max-width:600px){#hdr{align-items:flex-start}#hdr .st{margin-left:0}#visual-panel .summary{align-items:stretch}#toggle-log{width:100%}#visual-panel .progress-label{font-size:12px}}
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-  @media(forced-colors:active){#visual-panel .track>i,#bar i{background:Highlight}#toggle-log{border:2px solid ButtonText}}
-  .running * { transition: none !important; animation: none !important; }
 </style>
 </head>
-<body class="running">
-<header id="hdr" role="banner">
-  <b>GOLD.HEN</b>
+<body>
+<div id="hdr">
+  <b>OUTPUT</b>
   <span id="hdr-fw">PS4 14.05</span>
-  <div id="hdr-st" class="st" role="status" aria-live="polite" aria-atomic="true">PRONTO</div>
-</header>
-<div id="bar" aria-hidden="true"><i id="fill"></i></div>
-<section id="visual-panel" aria-label="Acompanhamento de execução"><div class="eyebrow">REIS GAMES • PAINEL DE ACOMPANHAMENTO</div><h1>Preparando <em>seu sistema</em></h1><p>Acompanhe o andamento pela barra abaixo. O resultado depende da execução real e pode apresentar erros.</p><div class="summary"><span class="badge" id="visual-state" role="status" aria-live="polite">Pronto para iniciar</span><button id="toggle-log" type="button" aria-controls="log" aria-expanded="false">Visualizar detalhes técnicos</button></div><div class="track" aria-hidden="true"><i id="visual-fill"></i></div><div class="progress-label"><span id="visual-message">Aguardando informações</span><strong id="visual-percent">0%</strong></div><div class="hint">A barra acompanha as etapas informadas pelo programa. Não é uma previsão de tempo nem garantia de sucesso.</div></section>
-<div id="log" role="log" aria-label="Detalhes técnicos" aria-live="off" tabindex="0"></div>
+  <div id="hdr-st" class="st">READY</div>
+</div>
+<div id="bar"><i id="fill"></i></div>
+<section id="visual-panel" aria-label="Acompanhamento de execução"><div class="eyebrow">REIS PS4 • PAINEL DE ACOMPANHAMENTO</div><h1>Preparando <em>seu sistema</em></h1><p>Acompanhe o andamento pela barra abaixo. O resultado depende da execução real e pode apresentar erros.</p><div class="summary"><span class="badge" id="visual-state" role="status" aria-live="polite">Pronto para iniciar</span><button id="toggle-log" type="button" aria-expanded="false">Visualizar detalhes técnicos</button></div><div class="track" aria-hidden="true"><i id="visual-fill"></i></div><div class="progress-label"><span id="visual-message">Aguardando informações</span><strong id="visual-percent">0%</strong></div><div class="hint">A barra acompanha as etapas informadas pelo programa. Não é uma previsão de tempo nem garantia de sucesso.</div></section>
+<div id="log"></div>
 <div id="foot">© ReisHub</div>
 <!-- Hidden compatibility controls: retained for the original script. -->
 <button id="b" type="button" aria-hidden="true" tabindex="-1">ROOT</button>
@@ -100,39 +76,13 @@ body.show-log #log{display:block;min-height:150px}
 <a id="btn-log" href="results.log">LOG</a>
 <div id="msg" style="display:none"></div>
 <script>
-let logBuffer = "";
-let lastLogRender = 0;
-const LOG_RENDER_INTERVAL = 300;
-
-function bufferedLog(texto, classe=""){
-  if(classe) logBuffer += `<div class="${classe}">${texto}</div>`;
-  else logBuffer += `<div>${texto}</div>`;
-  
-  const agora = Date.now();
-  if(agora - lastLogRender > LOG_RENDER_INTERVAL){
-    requestAnimationFrame(()=>{
-      const logEl = document.getElementById("log");
-      logEl.innerHTML += logBuffer;
-      logEl.scrollTop = logEl.scrollHeight;
-      logBuffer = "";
-      lastLogRender = agora;
-    });
-  }
-}
-
-function finalizarLogs(){
-  const logEl = document.getElementById("log");
-  logEl.innerHTML += logBuffer;
-  logEl.scrollTop = logEl.scrollHeight;
-  logBuffer = "";
-  document.body.classList.remove("running");
-}
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
-function plog(tag, detail){var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
-var __lastP=-1;
-function plog(tag, detail){ try{ var m=document.getElementById("msg"); var p=__PMAP[tag]; if(p===undefined) return; if(p===0){ __lastP=0; var f=document.getElementById("fill"); if(f) f.style.width="0%"; if(m && (tag==="X1408S-RETRY" || tag==="X1408S-NOWIN")){ m.textContent="Retry..."; m.style.display="block"; } return; } if(p<=__lastP) return; __lastP=p; var f=document.getElementById("fill"); if(f) f.style.width=p+"%"; bufferedLog(tag + " | " + detail); if(p>=100 && m){ m.style.display="none"; finalizarLogs(); } }catch(e){} }
-{
+function plog(tag, detail){ try{ var m=document.getElementById("msg"); var p=__PMAP[tag]; if(p===undefined) return; if(p===0){ __lastP=0; var f=document.getElementById("fill"); if(f) f.style.width="0%"; if(m && (tag==="X1408S-RETRY" || tag==="X1408S-NOWIN")){ m.textContent="Retry..."; m.style.display="block"; } return; } if(p<=__lastP) return; __lastP=p; var f=document.getElementById("fill"); if(f) f.style.width=p+"%"; if(p>=100 && m){ m.style.display="none"; } }catch(e){} }
+function hx(u8,off,n){ var s=""; for(var i=0;i<n&&off+i<u8.length;i++){ var b=u8[off+i]; s+=(b<16?"0":"")+b.toString(16); } return s; }
+var ctx=null, armed=false, pool=[], fam="", fired=0, mode=0, craftT=0n, craftCap=1;
+var srcView=null;
+function swarm(){
   for(var s=11;s<=15;s++){ ctx.font=s+"px "+fam; ctx.measureText("a"); var cnt=(s===15?128:64); for(var k=0;k<cnt;k++){ var ab=new ArrayBuffer(896); if(mode===2){ var v=new DataView(ab); v.setBigUint64(192,craftT,true); v.setUint32(200,craftCap,true); v.setUint32(204,0,true);} pool.push(ab); } }
 }
 function installThen(proto){ Object.defineProperty(proto,"then",{configurable:true,get:function(){ fired++; if(!armed) return undefined; armed=false; try{swarm();}catch(e){plog("X1408S-SWARM-ERR",String(e));} return undefined; }}); }
@@ -1925,12 +1875,12 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
 <script>
 (function(){
  var toggle=document.getElementById('toggle-log'),badge=document.getElementById('visual-state'),message=document.getElementById('visual-message'),percent=document.getElementById('visual-percent'),visualFill=document.getElementById('visual-fill'),orig=window.plog;
- toggle.addEventListener('click',function(){var open=document.body.classList.toggle('show-log');toggle.textContent=open?'Ocultar detalhes técnicos':'Visualizar detalhes técnicos';toggle.setAttribute('aria-expanded',String(open));});
+ toggle.addEventListener('click',function(){var open=document.body.classList.toggle('show-log');toggle.textContent=open?'Visualizar detalhes técnicos':'Visualizar detalhes técnicos';toggle.setAttribute('aria-expanded',String(open));});
  function update(tag,detail){
   var text=String(tag||'')+' '+String(detail||'');var originalFill=document.getElementById('fill');var raw=parseFloat(originalFill&&originalFill.style.width||'0');var val=Number.isFinite(raw)?Math.min(100,Math.max(0,raw)):0;
   if(/RETRY|NOWIN/i.test(text))val=0;
   visualFill.style.width=val+'%';percent.textContent=Math.round(val)+'%';
-  if(/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(text)){badge.textContent='Atenção: falha detectada';badge.style.color='#ff9eac';message.textContent='Veja os detalhes técnicos para entender o erro.';/* Os detalhes permanecem ocultos ate o clique do usuario. */}
+  if(/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(text)){badge.textContent='Atenção: falha detectada';badge.style.color='#ff9eac';message.textContent='Veja os detalhes técnicos para entender o erro.';document.body.classList.add('show-log');toggle.textContent='Visualizar detalhes técnicos';toggle.setAttribute('aria-expanded','true');}
   else if(tag==='X1408S-DONE'){badge.textContent='Etapa concluída';badge.style.color='#83efbd';message.textContent='O programa informou conclusão.';visualFill.style.width='100%';percent.textContent='100%';}
   else{badge.textContent='Em execução';message.textContent='Etapa: '+String(tag||'processando').slice(0,45);}
  }
