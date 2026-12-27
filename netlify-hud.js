@@ -516,7 +516,7 @@
   }
 
   const onMessage = (e) => {
-    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.source !== frame.contentWindow || e.origin !== "null" || !e.data || typeof e.data !== "object") return;
 
     if (e.data.nlHud === "state") {
       const value =
@@ -529,16 +529,22 @@
     }
 
     if (e.data.nlHud !== "resize") return;
-    const wantW = Math.max(Number(e.data.width) || 0, 1);
-    const wantH = Math.max(Number(e.data.height) || 0, 1);
+    const rawW = Number(e.data.width);
+    const rawH = Number(e.data.height);
+    if (!Number.isFinite(rawW) || !Number.isFinite(rawH) || rawW <= 0 || rawH <= 0) return;
+    const wantW = Math.min(Math.ceil(rawW), 10000);
+    const wantH = Math.min(Math.ceil(rawH), 10000);
+    if (!Array.isArray(e.data.boxes) || e.data.boxes.length > 32 ||
+        !e.data.boxes.every(b => b && [b.x,b.y,b.w,b.h].every(v => typeof v === "number" && Number.isFinite(v)) && b.w >= 0 && b.h >= 0)) return;
     const w = Math.min(
       wantW,
       document.documentElement.clientWidth || window.innerWidth
     );
     const h = Math.min(wantH, window.innerHeight);
-    frame.style.width = w + "px";
-    frame.style.height = h + "px";
-    frame.style.clipPath = clipFor(e.data.boxes, w, h, w - wantW, h - wantH);
+    const nextClip = clipFor(e.data.boxes, w, h, w - wantW, h - wantH);
+    if (frame.style.width !== w + "px") frame.style.width = w + "px";
+    if (frame.style.height !== h + "px") frame.style.height = h + "px";
+    if (frame.style.clipPath !== nextClip) frame.style.clipPath = nextClip;
     if (!frame.dataset.nlReady) frame.dataset.nlReady = "1";
   };
   window.addEventListener("message", onMessage);
@@ -568,6 +574,7 @@
     window.removeEventListener("message", onMessage);
     window.removeEventListener("resize", onViewportChange);
     window.removeEventListener("orientationchange", onViewportChange);
+    frame.removeEventListener("load", sendViewport);
     frame.remove();
   }
 

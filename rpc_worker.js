@@ -151,20 +151,29 @@ const api = {
     }
 };
 
+// Harden the RPC transport without changing memory or execution primitives.
+const allowedRpc = new Set(Object.keys(api));
 self.onmessage = function (e) {
-    const d = e.data || {};
-    const id = d.id, name = d.name, args = d.args || [];
+    const d = e.data;
+    if (!d || typeof d !== "object" || Array.isArray(d)) return;
+    const id = d.id;
+    if (typeof id !== "string" && typeof id !== "number") return;
     let out;
     try {
-        const fn = api[name];
-        if (typeof fn !== "function") throw new Error("unknown function " + name);
-        out = { id: id, type: "ret", value: fn.apply(api, args) };
+        if (typeof d.name !== "string" || !allowedRpc.has(d.name)) {
+            throw new Error("unknown RPC method");
+        }
+        if (!Array.isArray(d.args) || d.args.length > 16) {
+            throw new Error("invalid RPC arguments");
+        }
+        out = { id, type: "ret", value: api[d.name](...d.args) };
     } catch (err) {
-        out = { id: id, type: "err", value: (err && err.message) ? err.message : String(err) };
+        out = { id, type: "err", value: err instanceof Error ? err.message : "RPC error" };
     }
-    if (transfer.length) {
-        self.postMessage(out, transfer);
-        transfer.length = 0;
+    // Transfer only after a successful initialization response.
+    if (out.type === "ret" && d.name === "init" && transfer.length) {
+        const pending = transfer.splice(0);
+        self.postMessage(out, pending);
     } else {
         self.postMessage(out);
     }
