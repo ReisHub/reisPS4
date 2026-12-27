@@ -1798,6 +1798,7 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
   var btn = document.getElementById("b");
   var goldBtn = document.getElementById("btn-hen");
   var lines = [];
+  var lineClasses = [];
   var LOGMAX = 400;
   var origPlog = window.plog;
 
@@ -1812,12 +1813,27 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
     if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
     return "";
   }
+  function renderLines() {
+    if (!logEl) return;
+    var fragment = document.createDocumentFragment();
+    var start = Math.max(0, lines.length - LOGMAX);
+    for (var i = start; i < lines.length; i++) {
+      var row = document.createElement("div");
+      row.textContent = lines[i];
+      var cls = lineClasses[i] || classFor(lines[i]);
+      if (cls) row.className = cls;
+      fragment.appendChild(row);
+    }
+    logEl.textContent = "";
+    logEl.appendChild(fragment);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  // Renderização sob demanda: evita trabalho de DOM enquanto o painel está fechado.
+  window.__reisRenderLogs = renderLines;
   function addLine(text, forceCls) {
     lines.push(text);
-    if (lines.length > LOGMAX) lines.shift();
-    window.__reisLogLines = lines;
-    // Evita criar elementos e recalcular o scroll enquanto o painel tecnico esta oculto.
-    // O historico continua guardado em memoria e e renderizado quando o usuario abre os detalhes.
+    lineClasses.push(forceCls || classFor(text));
+    if (lines.length > LOGMAX) { lines.shift(); lineClasses.shift(); }
     if (!logEl || !document.body.classList.contains("show-log")) return;
     var row = document.createElement("div");
     row.textContent = text;
@@ -1901,7 +1917,7 @@ window.addEventListener("load", function(){ setTimeout(__go, 1200); }, {once:tru
 <script>
 (function(){
  var toggle=document.getElementById('toggle-log'),badge=document.getElementById('visual-state'),message=document.getElementById('visual-message'),percent=document.getElementById('visual-percent'),visualFill=document.getElementById('visual-fill'),orig=window.plog;
- toggle.addEventListener('click',function(){var open=document.body.classList.toggle('show-log');toggle.textContent=open?'Ocultar detalhes técnicos':'Visualizar detalhes técnicos';toggle.setAttribute('aria-expanded',String(open));if(open){logEl.textContent='';var rows=window.__reisLogLines||[];for(var i=0;i<rows.length;i++){var row=document.createElement('div');row.textContent=rows[i];logEl.appendChild(row);}logEl.scrollTop=logEl.scrollHeight;}});
+ toggle.addEventListener('click',function(){var open=document.body.classList.toggle('show-log');toggle.textContent=open?'Ocultar detalhes técnicos':'Visualizar detalhes técnicos';toggle.setAttribute('aria-expanded',String(open));if(open&&typeof window.__reisRenderLogs==='function')window.__reisRenderLogs();});
  function update(tag,detail){
   var text=String(tag||'')+' '+String(detail||'');var originalFill=document.getElementById('fill');var raw=parseFloat(originalFill&&originalFill.style.width||'0');var val=Number.isFinite(raw)?Math.min(100,Math.max(0,raw)):0;
   if(/RETRY|NOWIN/i.test(text))val=0;
