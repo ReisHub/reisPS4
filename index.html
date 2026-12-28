@@ -9,7 +9,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>REIS GAMES 2.1 | PS4 14.05</title>
+<title>REIS GAMES | START e alerta</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#071226;color:#e8f3ff}
@@ -57,27 +57,25 @@ body.show-log #log{display:block;min-height:150px}
 #toggle-log{cursor:pointer;border:1px solid #4c79a8;background:#153d68;color:#eaf7ff;border-radius:10px;padding:11px 16px;font:700 13px Arial}
 #toggle-log:focus-visible{outline:3px solid #8bdcff}
 @media(max-width:600px){#hdr,#bar,#log,#visual-panel,#foot{width:calc(100% - 16px)}#visual-panel{padding:22px 16px}#hdr{margin-top:8px;padding:16px}#foot{margin-bottom:8px}}
-/* REIS GAMES 2.1: presentation-only refinements */
-:root{color-scheme:dark;--reis-focus:#a4edff}
-body{min-height:100vh;overflow-y:auto;overflow-x:hidden}
-#visual-panel{background:linear-gradient(135deg,#153a69,#0b274b);border-color:#5484b1}
-#visual-panel p,#visual-panel .hint{color:#d0e4f8}
-#visual-panel .track{height:16px;border-color:#6498c4}
-#toggle-log{min-height:44px;border-color:#87bde9}
-#toggle-log:focus-visible,#log:focus-visible{outline:3px solid var(--reis-focus);outline-offset:3px}
-#log{max-height:45vh;overflow-y:auto;overscroll-behavior:contain}
-#log>div{overflow-wrap:anywhere}
-@media(max-width:600px){#visual-panel .summary{align-items:stretch}#toggle-log{width:100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-#b{display:inline-flex!important;align-items:center;justify-content:center;min-width:180px;min-height:52px;border:1px solid #a0e4ff;border-radius:14px;background:#1476b8;color:#fff;font:800 16px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px #0005}
-#b:hover{background:#218ccf}#b:focus-visible{outline:3px solid #ffe89b;outline-offset:4px}#b:disabled{opacity:.65;cursor:default}
-#start-controls{display:flex;justify-content:center;align-items:center;padding:14px;background:#0a1d39;border-left:1px solid #315887;border-right:1px solid #315887}
-</style>
 
-<style>
-#reis-timer{max-width:1050px;width:calc(100% - 40px);margin:0 auto;padding:16px 24px;background:#102849;border:1px solid #426c99;color:#eaf7ff;font:14px/1.5 Arial,sans-serif}
-#reis-timer h2{font-size:17px;margin:0 0 10px}#reis-timer dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}#reis-timer dt{color:#c4def7}#reis-timer dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700}#reis-timer .sub{font-size:12px;color:#bcd5f4;margin:10px 0 0}
+#b{display:block!important;margin:16px auto;min-width:190px;min-height:52px;border:1px solid #a4e6ff;border-radius:14px;background:#146fae;color:white;font:800 17px Arial;cursor:pointer}
+#b:focus-visible,#reis-dismiss:focus-visible{outline:3px solid #ffe89b;outline-offset:3px}
+#reis-timer{width:calc(100% - 40px);max-width:1050px;margin:0 auto;padding:16px 24px;background:#102849;border:1px solid #426c99;color:#eaf7ff;font:14px/1.5 Arial}
+#reis-timer h2{font-size:17px;margin:0 0 10px}#reis-timer dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}#reis-timer dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#reis-alert[hidden]{display:none}#reis-alert{position:fixed;z-index:1000;inset:auto 12px 18px;max-width:520px;margin:auto;background:#123a55;border:2px solid #78e9bd;border-radius:20px;box-shadow:0 14px 45px #0009;padding:22px;color:white;text-align:center;font-family:Arial}
+#reis-alert .lock{font-size:56px;line-height:1.2}#reis-alert h2{font-size:22px;margin:8px 0}#reis-alert p{color:#e1f6ff;font-size:14px}#reis-dismiss{min-height:44px;padding:9px 20px;border-radius:10px;background:#8df0c5;color:#062c2a;border:0;font-weight:800;cursor:pointer}
 @media(max-width:600px){#reis-timer{width:calc(100% - 16px);padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* GoldHEN artwork supplied by the site owner. Dark overlay keeps controls legible. */
+html{min-height:100%;background:#080b10}
+body{background:linear-gradient(90deg,rgba(5,9,18,.84),rgba(5,9,18,.69)),url("goldhen-background.webp") center center / cover no-repeat!important}
+#hdr,#visual-panel,#reis-timer,#log,#foot{background-color:rgba(9,20,35,.88)!important;backdrop-filter:none}
+#hdr,#visual-panel,#reis-timer,#foot{box-shadow:0 8px 28px rgba(0,0,0,.45)}
+#visual-panel h1,#hdr b{color:#fff;text-shadow:0 2px 6px #000}
+#visual-panel p,#visual-panel .hint,#reis-timer{color:#f1f6ff}
+#b{position:relative;z-index:1}
+@media(max-width:600px){body{background:linear-gradient(rgba(5,9,18,.85),rgba(5,9,18,.8)),url("goldhen-background.webp") center top / cover no-repeat!important}}
 </style>
 </head>
 <body>
@@ -88,11 +86,13 @@ body{min-height:100vh;overflow-y:auto;overflow-x:hidden}
 </div>
 <div id="bar"><i id="fill"></i></div>
 <section id="visual-panel" aria-label="Acompanhamento de execução"><div class="eyebrow">REIS GAMES • PAINEL DE ACOMPANHAMENTO</div><h1>Preparando <em>seu sistema</em></h1><p>Acompanhe o andamento pela barra abaixo. O resultado depende da execução real e pode apresentar erros.</p><div class="summary"><span class="badge" id="visual-state" role="status" aria-live="polite">Pronto para iniciar</span><button id="toggle-log" type="button" aria-controls="log" aria-expanded="false">Visualizar detalhes técnicos</button></div><div class="track" aria-hidden="true"><i id="visual-fill"></i></div><div class="progress-label"><span id="visual-message">Aguardando informações</span><strong id="visual-percent">0%</strong></div><div class="hint">A barra acompanha as etapas informadas pelo programa. Não é uma previsão de tempo nem garantia de sucesso.</div></section>
-<section id="reis-timer" aria-label="Cronômetro das etapas"><h2>⏱ Tempo por etapa</h2><dl><dt>Tempo total</dt><dd id="rt-total">00:00.0</dd><dt>Etapa atual</dt><dd id="rt-current">Aguardando START</dd><dt>Tempo da etapa</dt><dd id="rt-stage">00:00.0</dd><dt>Etapas concluídas</dt><dd id="rt-finished">Nenhuma</dd></dl><p class="sub">Tempos observados pelos eventos do painel. Não representam necessariamente o tempo interno de cada operação.</p></section>
+<section id="reis-timer" aria-label="Cronômetro"><h2>⏱ Tempo por etapa</h2><p style="font-size:12px;color:#d4e4f4;margin:0 0 12px">As etapas são estimadas a partir dos logs. Se não houver novos eventos, o tempo continua, sem confirmar travamento.</p><dl><dt>Tempo total</dt><dd id="rt-total">00:00.0</dd><dt>Etapa atual</dt><dd id="rt-current">Aguardando START</dd><dt>Tempo da etapa</dt><dd id="rt-stage">00:00.0</dd><dt>Últimas etapas</dt><dd id="rt-finished">Nenhuma</dd></dl></section>
+<div id="reis-alert" role="alertdialog" aria-modal="true" aria-labelledby="reis-alert-title" aria-describedby="reis-alert-desc" hidden><div class="lock" aria-hidden="true">🔓</div><h2 id="reis-alert-title">Execução informada como concluída!</h2><p id="reis-alert-desc">O programa enviou o evento de conclusão. Confirme o resultado no console.</p><button id="reis-dismiss" type="button">Entendi</button></div>
+<section id="reis-diagnostic" aria-label="Diagnóstico da execução" style="width:calc(100% - 40px);max-width:1050px;margin:0 auto;padding:14px 22px;background:#0d2941;border:1px solid #4c779b;color:#e8f6ff;font:13px/1.6 Arial,sans-serif"><strong>Diagnóstico de eventos</strong><div id="reis-last-tag" role="status" aria-live="polite">Último evento: aguardando START</div><div id="reis-idle">Sem novos eventos: 0 s</div><div id="reis-idle-note" style="color:#d5e4f5">O cronômetro não comprova travamento ou sucesso.</div></section>
 <div id="log" role="log" aria-label="Detalhes técnicos" aria-live="off" tabindex="0"></div>
 <div id="foot">© ReisHub</div>
-<!-- Manual start control -->
-<div id="start-controls"><button id="b" type="button" aria-label="Iniciar" aria-hidden="false">START</button></div>
+<!-- Hidden compatibility controls: retained for the original script. -->
+<button id="b" type="button" aria-label="Iniciar execução">START</button>
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
 <a id="btn-log" href="results.log">LOG</a>
@@ -1785,7 +1785,7 @@ var __started=false;
 function __go(){ if(__started) return; __started=true; try{ var b=document.getElementById("b"); b.className="off"; b.disabled=true; }catch(e){} setTimeout(run,0); }
 document.getElementById("b").onclick=__go;
 // Auto-start after the output panel is ready.
-// Inicializacao manual: aguarda clique no botao START.
+// Inicialização manual pelo botão START.
 
 </script>
 <script>
@@ -1821,7 +1821,7 @@ document.getElementById("b").onclick=__go;
     if (cls) row.className = cls;
     logEl.appendChild(row);
     while (logEl.childNodes.length > LOGMAX) logEl.removeChild(logEl.firstChild);
-    if (document.body.classList.contains("show-log")) logEl.scrollTop = logEl.scrollHeight;
+    if(document.body.classList.contains("show-log")) logEl.scrollTop = logEl.scrollHeight;
   }
   var sentDone = false;
   function sendTail(reason) {
@@ -1910,37 +1910,53 @@ document.getElementById("b").onclick=__go;
 })();
 </script><script>
 (function(){
-  "use strict";
-  var original=window.plog;
-  var total=document.getElementById('rt-total'), current=document.getElementById('rt-current');
-  var stage=document.getElementById('rt-stage'), finished=document.getElementById('rt-finished');
-  var start=null, stageStart=null, stageName='', history=[], stopped=false;
-  function clock(){return performance.now();}
-  function format(ms){var t=Math.max(0,ms)/1000;var min=Math.floor(t/60);var sec=Math.floor(t%60);return String(min).padStart(2,'0')+':'+String(sec).padStart(2,'0')+'.'+Math.floor((t%1)*10);}
-  function group(tag){
-    if(/DONE/.test(tag))return 'Concluído';
-    if(/RETRY|NOWIN/.test(tag))return 'Nova tentativa';
-    if(/WORKER|WENTER|RIG|MC-|SCAN|PARKS/.test(tag))return 'Worker e verificações';
-    if(/DCE|LOGSOCK|PREFILL|SETUP|RACE/.test(tag))return 'Preparação e execução';
-    if(/GOLDFETCH|PAYMAP|PATCH|API/.test(tag))return 'Carregamento';
-    return 'Preparação inicial';
-  }
-  function update(){if(start===null)return;var now=clock();total.textContent=format(now-start);stage.textContent=format(now-stageStart);}
-  document.getElementById('b').addEventListener('click',function(){if(start!==null)return;start=stageStart=clock();stageName='Preparação inicial';current.textContent=stageName;update();});
+  'use strict';
+  var previous=window.plog, total=document.getElementById('rt-total'), current=document.getElementById('rt-current'), stage=document.getElementById('rt-stage'), finished=document.getElementById('rt-finished');
+  var alertBox=document.getElementById('reis-alert'), dismiss=document.getElementById('reis-dismiss'), startButton=document.getElementById('b');
+  var started=null, stageAt=null, phase='', history=[], complete=false;
+  function stamp(){return performance.now();}
+  function format(ms){var t=Math.max(0,ms)/1000,m=Math.floor(t/60),sec=Math.floor(t%60);return ('0'+m).slice(-2)+':'+('0'+sec).slice(-2)+'.'+Math.floor((t%1)*10);}
+  function group(tag){if(/WORKER|WENTER|RIG|MC-|SCAN|PARKS/.test(tag))return 'Worker e verificações';if(/DCE|LOGSOCK|PREFILL|SETUP|RACE/.test(tag))return 'Preparação e execução';if(/GOLDFETCH|PAYMAP|PATCH|API/.test(tag))return 'Carregamento';if(/CHAIN|WIN|CF|PTR|FOUND|SLOTS|VER/.test(tag))return 'Verificações de estrutura';return 'Preparação inicial';}
+  function update(){if(started===null)return;var now=stamp();total.textContent=format(now-started);stage.textContent=format(now-stageAt);}
+  startButton.addEventListener('click',function(){if(started!==null)return;started=stageAt=stamp();phase='Preparação inicial';current.textContent=phase;update();});
+  dismiss.addEventListener('click',function(){alertBox.hidden=true;startButton.focus();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!alertBox.hidden){alertBox.hidden=true;startButton.focus();}});
   window.plog=function(tag,detail){
-    if(original)original.apply(this,arguments);
-    if(start===null||stopped||typeof tag!=='string'||tag.indexOf('X1408S-')!==0)return;
-    var now=clock(),next=group(tag);
-    if(next!==stageName){
-      history.push(stageName+': '+format(now-stageStart));
-      if(history.length>5)history.shift();
-      finished.textContent=history.join(' | ');
-      stageName=next;stageStart=now;current.textContent=next;
+    if(previous)previous.apply(this,arguments);
+    if(started===null||complete||typeof tag!=='string'||tag.indexOf('X1408S-')!==0)return;
+    var now=stamp();
+    if(tag==='X1408S-DONE'){
+      history.push(phase+': '+format(now-stageAt));finished.textContent=history.slice(-4).join(' | ');
+      current.textContent='Concluído';complete=true;update();alertBox.hidden=false;dismiss.focus();return;
     }
-    if(next==='Concluído'){stopped=true;current.textContent='Concluído';}
+    if(tag==='X1408S-RETRY'||tag==='X1408S-NOWIN')return;
+    var next=group(tag);
+    if(next!==phase){history.push(phase+': '+format(now-stageAt));history=history.slice(-4);finished.textContent=history.join(' | ');phase=next;stageAt=now;current.textContent=phase;}
     update();
   };
-  setInterval(function(){if(!stopped)update();},250);
+  setInterval(function(){if(!complete)update();},1000);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var previous=window.plog, start=document.getElementById('b'), last=document.getElementById('reis-last-tag'), idle=document.getElementById('reis-idle'), note=document.getElementById('reis-idle-note');
+  var active=false, done=false, lastAt=0;
+  start.addEventListener('click',function(){active=true;lastAt=performance.now();last.textContent='Último evento: START';});
+  window.plog=function(tag,detail){
+    if(previous)previous.apply(this,arguments);
+    if(!active||typeof tag!=='string'||tag.indexOf('X1408S-')!==0)return;
+    lastAt=performance.now();last.textContent='Último evento: '+tag;
+    if(tag==='X1408S-DONE'){done=true;note.textContent='O programa informou conclusão. Verifique o resultado no console.';}
+    else if(/ERR|FAIL|ABORT|NOMATCH|NOWIN/.test(tag)){note.textContent='Evento de falha registrado. Consulte os detalhes técnicos.';}
+    else{note.textContent='Aguardando novos eventos; ausência de logs não confirma travamento.';}
+  };
+  setInterval(function(){
+    if(!active||done)return;
+    var seconds=Math.floor(Math.max(0,performance.now()-lastAt)/1000);
+    idle.textContent='Sem novos eventos: '+seconds+' s';
+    if(seconds>=45)note.textContent='Atenção: mais de 45 s sem novos logs. Isso não comprova travamento.';
+  },1000);
 })();
 </script>
 </body>
