@@ -1,35 +1,28 @@
-# REIS GAMES | Painel PS4 14.05
+﻿# B33 GOLDHEN
 
-Interface visual demonstrativa inspirada na identidade do projeto [ReisHub/reisPS4](https://github.com/ReisHub/reisPS4/).
 
-## Arquivo
+## Features
 
-- `reisPS4-painel-moderno.html`: página independente em HTML, CSS e JavaScript, com layout responsivo e controles acessíveis.
+- Firmware selector and on-console firmware detection
+- GoldHEN 19.3 payload on every supported firmware
+- Offline cache status and update handling
+- Firmware-specific exploit paths from the original host
+- Controller-friendly focus and TV-sized layout
 
-## Recursos
+The selector remembers the chosen version on the device and compares it with the firmware reported by the PS4 browser. It does not override the detected firmware or change exploit offsets.
 
-- Identidade visual azul REIS GAMES.
-- Adaptação para telas pequenas.
-- Navegação por teclado e indicadores de foco.
-- Respeito à preferência por movimento reduzido.
-- Painel de status, progresso demonstrativo e registro de mensagens.
-- Botões para testar a interface e mostrar ou ocultar detalhes.
+All firmware versions listed below use the supplied GoldHEN 19.3 payload, except 14.05 which runs the root exploit (uid=0) path. The firmware-specific exploit and kernel patch paths remain selected by the host.
 
-## Como visualizar
+## Firmware versions in the host
 
-1. Baixe `reisPS4-painel-moderno.html`.
-2. Abra o arquivo em um navegador.
-3. Clique em **Testar interface** para verificar a barra demonstrativa.
-4. Use **Mostrar detalhes** para visualizar o registro.
+10.01, 11.00, 11.50, 11.52, 12.00, 12.02, 12.50, 12.52, 13.00, 13.02, 13.04, 13.50, 13.52, 14.00, 14.02, 14.04, and 14.05 (root exploit).
 
-## Como publicar no GitHub Pages
+## GitHub Pages
 
-1. Envie o HTML para seu repositório.
-2. Para usá-lo como página inicial, renomeie uma cópia para `index.html`.
-3. Configure a publicação do GitHub Pages para a pasta e branch onde está o arquivo.
+Copy the contents of this folder to the root of the `b33goldhen` repository and publish from `main` / `/ (root)`. Relative paths support `https://b33goldhen.github.io/b33goldhen/`.
 
-**Atenção:** substituir o `index.html` original por esta demonstração remove a interface anterior da página publicada. Faça backup antes.
+## Attribution
 
-## Limitações
+- GoldHEN: [GoldHEN/GoldHEN](https://github.com/GoldHEN/GoldHEN)
 
-Este painel é **apenas uma demonstração visual**. Não executa exploits, não interage com a memória do console e não carrega payloads. A barra de progresso não representa execução real no PS4. A compatibilidade com o navegador do PS4 14.05 não foi testada.
+B33 GOLDHEN is independent and is not affiliated with Sony or the upstream projects. Use the host only on a console you own. See [README-14.04-legacy.md](README-14.04-legacy.md) for the previous B33 14.04-only host notes and credits.
