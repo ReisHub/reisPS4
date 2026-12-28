@@ -516,7 +516,7 @@
   }
 
   const onMessage = (e) => {
-    if (e.source !== frame.contentWindow || e.origin !== "null" || !e.data || typeof e.data !== "object") return;
+    if (e.source !== frame.contentWindow || !e.data || typeof e.data !== "object") return;
 
     if (e.data.nlHud === "state") {
       const value =
@@ -566,7 +566,7 @@
       sendViewport();
     });
   };
-  frame.addEventListener("load", sendViewport);
+  frame.addEventListener("load", () => { lastViewportW = -1; sendViewport(); });
   window.addEventListener("resize", onViewportChange);
   window.addEventListener("orientationchange", onViewportChange);
 
@@ -574,7 +574,7 @@
     window.removeEventListener("message", onMessage);
     window.removeEventListener("resize", onViewportChange);
     window.removeEventListener("orientationchange", onViewportChange);
-    frame.removeEventListener("load", sendViewport);
+    // The load listener is released with the removed iframe.
     frame.remove();
   }
 
